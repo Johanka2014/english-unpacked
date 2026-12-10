@@ -30,6 +30,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activity_key: string
           activity_title: string
@@ -81,6 +82,7 @@ export type Database = {
           updated_at: string | null
           web_links: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -120,6 +122,7 @@ export type Database = {
           id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -144,6 +147,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
