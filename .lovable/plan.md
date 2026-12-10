@@ -21,6 +21,7 @@ Warm-up | Vocabulary | Reading | Grammar | Video | Tasks
 3. **Reading: Ten facts about lotteries**
    - All ten facts set out as a news-style article with a lottery-balls photo
    - A task to say whether each fact came from an encyclopaedia, a business article or an addiction website, with checked answers
+   - **The thrill of gambling** (Advanced Vocabulary and Structure Practice, Test 14): the passage shown as an article, with each of the 15 highlighted words as a dropdown of synonyms. The worksheet only gives choices for words 1–10, so I'll write choices for words 11–15 (temptation, vast, drives, imaginary, unbeatable) myself. There is no answer key, so I'll work out the answers, and you can check them.
    - A short modern panel on online betting, scratch cards, loot boxes in games and where to find help
 4. **Grammar: should, would, could**
    - A guide with examples on a gambling theme:
@@ -33,7 +34,7 @@ Warm-up | Vocabulary | Reading | Grammar | Video | Tasks
 5. **Video: Lady Gaga – Poker Face**
    - The official YouTube video embedded on the page, with a "Watch on YouTube" link in case it won't play
    - Before you watch: poker words in the song (poker face, bluff, hold 'em, cards)
-   - While you watch: fill the gaps in short lyric quotes, kept brief for copyright reasons
+   - While you watch: tick which gambling words and ideas you hear or see, and put the main scenes in order. The song lyrics won't be copied onto the page, for copyright reasons.
    - After you watch: what does "poker face" mean outside poker, and discussion questions answered with should / would / could
 6. **Tasks**
    - Speaking role-play: a friend who gambles too much. Students give advice using should / could.
