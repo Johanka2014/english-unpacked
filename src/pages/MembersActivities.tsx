@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   BookOpen, GraduationCap, Shield, FileText, Briefcase, Star, Mic,
-  Megaphone, Wrench, Trophy, Award, Compass, Search, History, X, Presentation, Smartphone, Shuffle, Gamepad2, ArrowLeft, ScrollText, Moon, Music, Heart, Library, ShieldCheck, Recycle, Landmark, Castle, type LucideIcon,
+  Megaphone, Wrench, Trophy, Award, Compass, Search, History, X, Presentation, Smartphone, Shuffle, Gamepad2, ArrowLeft, ScrollText, Moon, Music, Heart, Library, ShieldCheck, Recycle, Landmark, Castle, Dices, type LucideIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -328,6 +328,13 @@ const TABS: TabDef[] = [
         icon: Castle,
         path: '/topics/budapest',
         color: 'text-red-700',
+      },
+      {
+        title: 'Gambling: Luck, Lotteries and Addiction',
+        description: 'B2/C1 lesson on gambling — idioms from card games, ten facts about lotteries, the thrill of gambling, should/would/could, a Lady Gaga Poker Face video task, role-play and advice writing',
+        icon: Dices,
+        path: '/topics/gambling',
+        color: 'text-emerald-700',
       },
     ],
   },
