@@ -1,45 +1,65 @@
-# Unit 13 workbook pages: what is already there and what needs fixing
+# Unit 13: add the two photocopiable activities
 
 ## What I found
 
-All of the activities on the workbook pages you sent (pages 30-31) are already in Unit 13, in the tile **Workbook: Hotel Letter & Grammar**. Nothing needs adding, so nothing will be duplicated.
+Neither activity in this PDF is in Unit 13 yet, so both need adding.
 
-| Workbook activity | Already in the unit? |
+| Activity in the PDF | Already in the unit? |
 | --- | --- |
-| Vocabulary 1 - hotel-booking letter, 12 gaps with A-D choices | Yes, same words and choices |
-| Vocabulary 2 - paragraph with amenity / found / highly / rated / survey | Yes, same text and word box |
-| Vocabulary 3 - write a paragraph describing the pie chart | Yes, with a writing box |
-| Grammar 1 - should have + verb in brackets, 5 sentences | Yes, same sentences |
-| Grammar 2 - finish 4 sentences with should have | Yes, same sentences |
+| Photocopiable activity 1 - An old hotel (invent the hotel details, prepare and give a presentation, feedback) | No |
+| Photocopiable activity 2 - Travel survey (three charts about London-Hong Kong business travellers, write three paragraphs) | No |
 
-The Writing tile has a similar-looking survey paragraph, but it comes from the Student's Book (1,200 travellers and hotels), so it is a different activity and stays as it is.
+The Writing page has a similar-looking task with three charts, but that one is the Student's Book survey of hotels (guest rooms, Marriott/Hilton/Westin, hotel cost). The Travel survey is about flights and airlines, so it is a different activity and will not duplicate anything.
 
-## What does not match the workbook
+## What I will add
 
-The two charts are not drawn the way the book shows them. Both currently appear as horizontal bars.
+### 1. An old hotel - at the end of "Talking Point: Presenting Your Opinions"
 
-1. **Exercise 2 chart** - the book shows an upright bar chart with a scale from 0% to 50% in steps of 10%, and the bars in this order: Good food and drink (35%), Preferential service (42%), Comfortable seats (23%). The site shows sideways bars in a different order with no scale.
-2. **Exercise 3 chart** - the book shows a pie chart with three slices: short check-in queues 66%, VIP lounge 23%, friendly treatment 11%. The site shows sideways bars, so the instruction "describe this pie chart" does not make sense to a student.
+This is a presentation task, so it belongs with the other presentation practice.
 
-Two smaller differences:
+- A new tile titled "Extra practice: An old hotel", in two columns: the situation on the left (you are PR Directors, the hotel was built in 1910 and has been modernised as a business hotel and conference centre) and a photo of a grand old hotel on the right. On phones it stacks.
+- Step 1: the table from the worksheet with a text box beside each of the ten headings (name, location, money invested, number of rooms, quality of rooms, business facilities in rooms, restaurants and bars, conference facilities, other business facilities, other features). Answers are saved automatically and not marked, because students invent them.
+- Steps 2-4: the presentation to shareholders, listening as the audience and thinking of questions, and the feedback discussion, shown as numbered steps with a notes box for "what went well" and "what to improve".
 
-3. The instruction for exercise 3 says "this chart" instead of "this pie chart".
-4. In Grammar 1 the book gives sentence 1 ("should have told") as a worked example; on the site the student has to type it.
+### 2. Travel survey - at the end of "Writing: Results of a Survey"
 
-## What I will change
+- A new tile titled "Extra practice: Travel survey" with the worksheet instruction.
+- The three charts redrawn as upright bar charts, matching the worksheet:
 
-1. Redraw the exercise 2 chart as an upright bar chart with the same title, the same bar order as the book, a 0-50% scale with gridlines every 10%, and the three labels under the bars.
-2. Redraw the exercise 3 chart as a pie chart with the same title and the three slices labelled with their percentages, as in the book.
-3. Correct the exercise 3 instruction to "Write a paragraph describing this pie chart."
-4. Show Grammar 1 sentence 1 as a completed example, so students fill in sentences 2-5 (scored out of 4).
-5. Check both charts on a computer screen and on a phone, making sure the labels are readable and nothing is cut off.
+```text
+Chart 1  What are the most important amenities for Business-Class Travellers?
+         scale 0-40 in steps of 5
+         Express check-in 37 | VIP lounge 17 | Wider seats 16
 
-Everything else in the tile - the letter, the word box, the answers and the writing boxes - stays exactly as it is.
+Chart 2  Which is your favourite airline?
+         scale 0-35 in steps of 5
+         British Airways 27 | Cathay Pacific 33 | Qantas 19
+
+Chart 3  How important is the cost of the ticket in making your travel plans?
+         scale 0-60 in steps of 10
+         Very important 15 | Quite important 57 | Not important 29
+```
+
+  Each chart keeps the worksheet's title, the "per cent" label on the side, horizontal gridlines, the bar order and the labels under the bars.
+- Under each chart, a writing box for that paragraph (saved automatically, with a word count), in the same style as the existing writing boxes, plus a model paragraph the student can reveal.
+- The "Useful language - Contrasting ideas" box stays last on the page.
+
+### 3. Checks
+
+- Open both pages signed in, on a computer screen and on a phone, and confirm the charts match the worksheet, labels are readable, nothing is cut off and the text boxes save.
+- Update the two tile descriptions on the Unit 13 page so they mention the new extra practice.
+
+## Things to confirm
+
+- **Chart numbers.** The worksheet prints no figures on the bars, so I read them from the gridlines. Chart 2 is clear. In charts 1 and 3 some bars end between lines (VIP lounge about 17, Wider seats about 16, Quite important about 57). If you have the exact figures, tell me and I will use them.
+- **Hotel photo.** The worksheet photo is a small black-and-white scan from the book, so I will make a new photorealistic photo of a grand early-1900s hotel instead of copying it.
+- **Model paragraphs.** The worksheet has no answer key, so the three model paragraphs will be written by me for you to check.
 
 ## Technical details
 
-- File: `src/components/bb-upper/WorkbookUnit13.tsx` only.
-- Charts: use `recharts` (already installed) - `BarChart` with `YAxis domain={[0, 50]}`, ticks `[0,10,20,30,40,50]`, `%` tick formatter, horizontal `CartesianGrid`; `PieChart` with three `Cell`s and outside labels `name value%`. Wrap each in `ResponsiveContainer` with a fixed height and brand colours (royal blue, navy, orange). Provide an `aria-label` summarising the data.
-- Keep bar data order as in the book: 35, 42, 23.
-- Grammar 1: render item 1 with a read-only prefilled answer and exclude it from `checkG1`.
-- Verify with Playwright signed in at 1280px and 390px on `/bb-upper/business-hotels-and-sales/workbook` (confirm the route first), then read the build log.
+- New `src/components/bb-upper/OldHotelPresentation.tsx` (ungraded inputs, localStorage keys `bb13-oldhotel-*`), rendered at the end of `TalkingPoint1Unit13.tsx` before the Useful language card.
+- New `src/components/bb-upper/TravelSurveyWriting.tsx` with typed chart data (`title`, `max`, `step`, `bars`) and a small `VerticalBarChart` built with `recharts` (already installed): `BarChart`, `YAxis domain=[0,max]` with explicit ticks and a "per cent" axis label, horizontal `CartesianGrid`, `ResponsiveContainer` at fixed height, brand royal bars, `aria-label` describing the data. Rendered in `WritingUnit13.tsx` before the Useful language card.
+- `WritingBox` is currently local to `WritingUnit13.tsx`; export it and reuse it with keys `bb13-travel-survey-1..3`.
+- Image: generate with the Lovable CLI, upload with `lovable-assets`, pointer in `src/assets/bb-upper/`.
+- Update the `writing` and `talking-point-1` descriptions in `src/data/businessBenchmarkUpperData.ts`.
+- The existing Student's Book charts and the Workbook tile are not touched.
