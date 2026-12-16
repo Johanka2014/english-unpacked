@@ -109,43 +109,60 @@ const ReadingUnit13 = () => {
           <div>
             <h4 className="font-semibold text-brand-royal">Choose a sentence for each gap</h4>
             <p className="text-sm text-muted-foreground">
-              Click the sentence that best fits each gap in the article. Three sentences will not be used.
+              Pick a letter for each gap. The eight sentences are listed once, so you don't
+              have to read them again for every gap. Three sentences will not be used.
             </p>
           </div>
-          {gaps.map((g) => (
-            <div key={g.id} className="rounded-lg border border-border p-4 space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-brand-royal">Gap {g.id}</span>
-                {res && (res[g.id]
-                  ? <CheckCircle2 className="h-5 w-5 text-green-600" />
-                  : <span className="text-sm text-red-600">Correct answer: {g.answer}</span>)}
-              </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {sentences.map((s) => {
-                  const active = sel[g.id] === s.letter;
-                  return (
-                    <button
-                      key={s.letter}
-                      onClick={() => { setSel((p) => ({ ...p, [g.id]: s.letter })); setRes(null); }}
-                      className={`flex min-h-[44px] items-start gap-2.5 rounded-md border p-3.5 text-left text-[15px] leading-snug transition-colors sm:p-3 sm:text-sm ${
-                        active
-                          ? "border-brand-royal bg-brand-royal/10 text-foreground"
-                          : "border-border text-foreground hover:bg-accent"
-                      }`}
-                    >
-                      <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
-                        active ? "border-brand-royal bg-brand-royal text-white" : "border-border text-muted-foreground"
-                      }`}>{s.letter}</span>
-                      <span>{s.text}</span>
-                    </button>
-                  );
-                })}
-              </div>
+
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+            <div className="order-2 space-y-3 lg:order-1">
+              {gaps.map((g) => (
+                <div key={g.id} className="rounded-lg border border-border p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-brand-royal">Gap {g.id}</span>
+                    {res && (res[g.id]
+                      ? <CheckCircle2 className="h-5 w-5 text-green-600" />
+                      : <span className="text-sm text-red-600">Correct answer: {g.answer}</span>)}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {sentences.map((s) => {
+                      const active = sel[g.id] === s.letter;
+                      const reveal = res && !res[g.id] && s.letter === g.answer;
+                      return (
+                        <button
+                          key={s.letter}
+                          onClick={() => { setSel((p) => ({ ...p, [g.id]: s.letter })); setRes(null); }}
+                          aria-label={`Gap ${g.id}: sentence ${s.letter}`}
+                          className={`h-9 w-9 rounded-md border text-sm font-bold transition-colors ${
+                            active
+                              ? "border-brand-royal bg-brand-royal text-white"
+                              : reveal
+                                ? "border-green-600 bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200"
+                                : "border-border text-foreground hover:bg-accent"
+                          }`}
+                        >
+                          {s.letter}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+
+            <div className="order-1 space-y-2 lg:order-2">
+              {sentences.map((s) => (
+                <div key={s.letter} className="flex gap-2.5 rounded-md border border-border bg-background p-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-xs font-bold text-muted-foreground">
+                    {s.letter}
+                  </span>
+                  <span className="text-sm leading-snug text-foreground">{s.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </CardContent>
       </Card>
-
 
       <Button onClick={check} className="bg-brand-royal hover:bg-brand-navy">Check Answers</Button>
     </div>
