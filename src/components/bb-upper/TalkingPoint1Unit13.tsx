@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Timer, Play, RotateCcw } from "lucide-react";
+import OldHotelPresentation from "./OldHotelPresentation";
 
 const topics = [
   { title: "What is important when choosing a business hotel to stay at?", hint: "Think about location, amenities, etc." },
@@ -107,6 +108,8 @@ const TalkingPoint1Unit13 = () => (
         </div>
       </CardContent>
     </Card>
+
+    <OldHotelPresentation />
 
     <Card className="service-card bg-muted/30">
       <CardContent className="p-6 text-sm text-foreground space-y-2">

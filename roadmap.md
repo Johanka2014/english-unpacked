@@ -42,3 +42,7 @@
 # Comparatives and superlatives
 - [x] Recreate the uploaded explanations and activities under Grammar → Adjectives and Adverbs using English Unpacked styling.
 - [x] Verify all gaps, answer checking/reset, score saving and phone/desktop layouts.
+
+# Unit 13 photocopiable activities
+- [x] Add "An old hotel" presentation to Talking Point: Presenting Your Opinions.
+- [x] Add "Travel survey" with three upright bar charts to Writing, using the Teacher's Book sample answer for figures and model paragraphs.
