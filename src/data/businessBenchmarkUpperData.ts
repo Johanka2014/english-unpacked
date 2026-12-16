@@ -226,7 +226,7 @@ export const bbUpperModules: BBUpperModule[] = [
       { id: 'listening', title: 'Listening: Conference Problems', description: 'Five colleagues complain about conferences — match the topic and complete extracts', type: 'listening', audioTrack: '/__l5e/assets-v1/2ec56e82-6d79-4f7b-88c2-99e18295c630/unit13-listening.mp3', content: true },
       { id: 'reading-2', title: 'Reading: Planning a Lively Sales Conference', description: 'Bye-bye BORING — choose the best word for each gap', type: 'reading', content: true },
       { id: 'talking-point-2', title: 'Talking Point: Planning a Conference', description: 'Plan a two-day company conference with a partner or group', type: 'speaking', content: true },
-      { id: 'grammar', title: 'Grammar Workshop: While/Whereas', description: 'Contrasting ideas with while and whereas', type: 'grammar', content: true },
+      { id: 'grammar', title: 'Grammar Workshop: While/Whereas & Modal Perfect Forms', description: 'Contrasting ideas with while/whereas and modal verbs: perfect forms', type: 'grammar', content: true },
       { id: 'workbook', title: 'Workbook: Hotel Letter & Grammar', description: 'Hotel-booking letter gap-fill, survey paragraphs and should have practice', type: 'grammar', content: true },
     ],
   },
