@@ -64,16 +64,23 @@ const Reading2Unit13 = () => {
         </CardContent>
       </Card>
 
-      <Card className="service-card">
-        <CardContent className="p-6 space-y-4">
-          <h2 className="text-3xl font-bold font-merriweather text-foreground">Bye-bye BORING</h2>
-          <p className="text-sm text-muted-foreground italic">By Kimberly L. McCall — You can plan a lively sales conference without breaking the bank.</p>
-          <p className="text-foreground leading-relaxed">
-            {text.map((part, i) => (
+      <Card className="service-card overflow-hidden">
+        <CardContent className="p-5 sm:p-8 lg:p-10">
+          <article className="mx-auto max-w-4xl">
+            <header className="border-b border-border pb-6 mb-6 space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary">Business &amp; Events</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-merriweather text-foreground leading-tight">Bye-bye BORING</h2>
+              <p className="text-lg sm:text-xl leading-relaxed text-muted-foreground">You can plan a lively sales conference without breaking the bank.</p>
+              <p className="text-sm text-muted-foreground">By <span className="font-semibold text-foreground">Kimberly L. McCall</span></p>
+            </header>
+            <div className="text-foreground text-[15px] sm:text-base leading-8 lg:columns-2 lg:gap-10">
+              {[0, 2, 4, 7, 10, 13].map((start, paragraphIndex, starts) => (
+                <p key={start} className={`mb-5 ${paragraphIndex === 0 ? 'first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-merriweather first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-primary' : ''}`}>
+                  {text.slice(start, starts[paragraphIndex + 1] ?? text.length).map((part, i) => (
               <span key={i}>
                 {part.intro}
                 {part.gap && (
-                  <span className="inline-block px-2 py-0.5 mx-1 bg-yellow-100 dark:bg-yellow-900/30 border border-dashed border-brand-orange rounded font-bold text-brand-royal">
+                  <span className="inline-block px-2 py-0.5 mx-1 bg-muted border border-dashed border-primary/50 rounded font-bold text-primary">
                     {part.gap}{sel[part.gap] ? `: ${sel[part.gap]}` : ""}
                     {res && (res[part.gap]
                       ? <CheckCircle2 className="inline h-4 w-4 ml-1 text-green-600" />
@@ -82,8 +89,11 @@ const Reading2Unit13 = () => {
                 )}
                 {part.after}
               </span>
-            ))}
-          </p>
+                  ))}
+                </p>
+              ))}
+            </div>
+          </article>
         </CardContent>
       </Card>
 
